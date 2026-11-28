@@ -519,3 +519,34 @@ staging (2/7).
   (`monitoring-package-api/observability/metrics_token`, gitignored).
 - Não auditado: UX em navegador, carga/performance, acessibilidade, upload,
   integrações reais Asaas/Auth0, restore de backup.
+
+## Suíte portal E2E verde (27–28/11)
+
+**Resultado final** (build e2e local, `ng serve --configuration e2e`, ambiente limpo):
+`premium-portal-activation.cy.ts` **14/14**, `portal-registration.spec.ts` **6/6**,
+`portal-registration.cy.ts` **4/4**, `portal-digest-preview.cy.ts` **1/1**,
+`portal-guardian-consent.cy.ts` **1/1**; `portal-minimal-auth-flow.spec.ts` **1 skip
+explícito** (login hosted Auth0 — requer usuário de teste real).
+
+**Dois bugs de produto descobertos e corrigidos no caminho**:
+1. `portal-financial`/`portal-academic` injetavam o `AuthService` do Auth0 em vez do
+   serviço local — no harness `devAuth` redirecionavam para `/portal/login` com sessão
+   válida (UI `41499a5`).
+2. `portal-financial` usava campos comuns numa aplicação **zoneless**: a request voltava
+   200, o campo mudava, mas o card nunca re-renderizava ("Carregando dados financeiros..."
+   eterno). `ChangeDetectorRef.markForCheck()` nos callbacks (UI `894a4ea`).
+
+**Correções de teste**: 64 intercepts `**/api/` → `**/api/**/` (casam `/api/v1` e
+eliminam os travamentos de 10+ min); stubs alinhados ao `PortalService` real
+(`/portal/academic/{cpf}/grades`, `/public/notices`, `/events`); wizard/cookie banner
+dispensados; valores exatos do locale en-US (`9`, `R$749.75`); esperas determinísticas
+pela request da própria página; flags de cookie/wizard nos specs de cadastro.
+
+**Limite ao vivo**: os builds publicados na Vercel são `production:true` (Auth0 real, sem
+`devAuth`) — specs com sessão fake não podem rodar contra eles. Smoke ao vivo confirmou
+UI prod/preview e API staging/prod **200**, `/status` em **2026.2** e o Termo revisado no
+bundle publicado. Tentativa de criar usuário E2E via Management API falhou com
+**401 `access_denied`** (ambas as audiences); nenhum usuário foi criado. Spec de login
+real pronto (`cy.origin` + `CYPRESS_E2E_AUTH0_USER/_PASSWORD`) e procedimento documentado
+em `docs/runbooks/e2e-auth0.md`. Bloqueio externo: tenant Auth0 (M2A sem escopo/secret
+rotacionado/allowlist) ou usuário criado manualmente no dashboard.
