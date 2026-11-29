@@ -545,8 +545,18 @@ pela request da própria página; flags de cookie/wizard nos specs de cadastro.
 **Limite ao vivo**: os builds publicados na Vercel são `production:true` (Auth0 real, sem
 `devAuth`) — specs com sessão fake não podem rodar contra eles. Smoke ao vivo confirmou
 UI prod/preview e API staging/prod **200**, `/status` em **2026.2** e o Termo revisado no
-bundle publicado. Tentativa de criar usuário E2E via Management API falhou com
-**401 `access_denied`** (ambas as audiences); nenhum usuário foi criado. Spec de login
-real pronto (`cy.origin` + `CYPRESS_E2E_AUTH0_USER/_PASSWORD`) e procedimento documentado
-em `docs/runbooks/e2e-auth0.md`. Bloqueio externo: tenant Auth0 (M2A sem escopo/secret
-rotacionado/allowlist) ou usuário criado manualmente no dashboard.
+bundle publicado. Spec de login real pronto (`cy.origin` +
+`CYPRESS_E2E_AUTH0_USER/_PASSWORD`); procedimento e bloqueios em
+`docs/runbooks/e2e-auth0.md`.
+
+**Achado de produção (28/11) — ALTO**: login hosted Auth0 falha com *Callback URL
+mismatch* no preview **e** na URL de produção. O projeto Vercel tem apenas o domínio
+`school-management-ui-three.vercel.app` (sem domínio customizado), e ele não está nos
+callbacks permitidos do app Auth0 (`gbvvABd5...`). Portanto o botão "Entrar com Auth0"
+está quebrado em produção, não apenas no E2E. Correção dependente do dashboard Auth0:
+registrar `https://school-management-ui-three.vercel.app/portal/callback` (e o callback
+do preview) em Allowed Callback URLs. Management API retorna **401 `access_denied`**
+(mesmo com as credenciais de produção), então não pude corrigir por API. Grant `password`
+está desabilitado (403 — correto). Usuário E2E temporário criado via signup público
+`e2e.temp.20261129004544@example.com` (`6b0b75b9aa3664f6a96139cb`), sem possibilidade de
+exclusão via API até o M2A ser liberado.

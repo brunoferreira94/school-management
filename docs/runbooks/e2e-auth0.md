@@ -33,6 +33,34 @@ npx cypress run \
 Quando as duas variáveis existem, o `it` deixa de ser `skip` e executa o login real.
 Sem elas, o teste segue skip com mensagem explícita — nunca falso verde.
 
+## Estado em 28/11/2026 (bloqueios externos)
+
+### Callback URL mismatch — bloqueio de produção, não só de teste
+Tentativas de login real contra o preview de `development` e contra o alias de produção
+falharam no hosted login com a mesma mensagem:
+
+> **Callback URL mismatch.** The provided redirect_uri is not in the list of allowed callback URLs.
+
+O projeto Vercel tem **um único domínio verificado**: `school-management-ui-three.vercel.app`
+(nenhum domínio customizado), e o client_id do UI em produção é
+`gbvvABd5NGrrRDm7pGzZxIIW6fKjhOYn`. Portanto, **nenhuma URL publicada está registrada como
+callback permitido** — o login via "Entrar com Auth0" falha também para usuários reais.
+Correção: cadastrar `https://school-management-ui-three.vercel.app/portal/callback` (e o
+callback do preview, se desejar E2E ao vivo) em **Application Settings → Allowed Callback
+URLs** do app Auth0.
+
+### Usuário temporário criado
+O endpoint público `POST /dbconnections/signup` funcionou e criou
+`e2e.temp.20261129004544@example.com` (`user_id: 6b0b75b9aa3664f6a96139cb`,
+`email_verified: false`). Não foi possível excluí-lo: o Management API segue em 401.
+Quando o M2A for liberado: verificar o e-mail e remover o usuário
+(`DELETE /api/v2/users/6b0b75b9aa3664f6a96139cb`) — ou mantê-lo como usuário de teste,
+se for útil. A senha ficou apenas em `/tmp/opencode/auth0-e2e.json` (chmod 600, fora do
+repositório).
+
+Grant `password` está **desabilitado** no client (`403 unauthorized_client`) — correto
+do ponto de vista de segurança; reforça que a correção necessária é o callback.
+
 ## Estado em 27/11/2026 (bloqueio externo)
 
 Tentativa de automatizar a criação do usuário via Management API com as credenciais
