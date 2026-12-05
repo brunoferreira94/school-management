@@ -20,11 +20,17 @@
 
 ## Armadilhas deste rollout
 
-1. **`git merge development → main` na UI sobrescreve `vercel.json`**: o branch `development`
-   aponta `/api` e `/metrics` para a API de staging (`school-management-api-dev`). Após o merge,
-   o `main` passou a rotear produção para staging. Restaurar sempre para
-   `https://school-management-api-sik5.onrender.com` (commit `4ecef1f`). Já havia acontecido em
-   `4c9f374` — checar `vercel.json` após **todo** merge para `main`.
+1. **RESOLVIDO — `vercel.json` por branch**: o merge `development → main` sobrescrevia o
+   roteamento (`api-sik5` ↔ `api-dev`). Substituído por **`vercel.ts`** com
+   `deploymentEnv('API_UPSTREAM')` (`@vercel/config/v1`), variável configurada por ambiente no
+   Vercel: `production → api-sik5`, `preview/development → api-dev`. Ambientes verificados em
+   05/12: produção e alias produção com **0** séries `offline_sync_` em `/metrics` (backend de
+   produção), preview com **12** séries (backend de staging). Deployments: preview
+   `dpl_9J84BboJ7ABUjHhsrqKZjKDuNf9t`, produção `dpl_39nvpxs4upsqTWujhHxyr7Pwtns5`.
+   **Nunca recriar `vercel.json`** — só um arquivo de config é permitido por projeto.
+   Nota: um primeiro `vercel.ts` com `process.env['API_UPSTREAM']` falhou no schema do Vercel
+   (`rewrites[0] missing required property destination`); a forma aceita é `routes.rewrite()` +
+   `deploymentEnv()` do `@vercel/config`.
 2. **Env var no Render com `autoDeploy=no` não dispara deploy**: trocar `Asaas__ApiBaseUrl`/
    `Asaas__ApiKey` exigiu `POST /v1/services/{id}/deploys` explícito.
 3. **`PUT /env-vars` substitui o conjunto e `GET` pagina em 20**: usar
