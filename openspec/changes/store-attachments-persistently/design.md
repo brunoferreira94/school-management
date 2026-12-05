@@ -22,9 +22,9 @@ Status: draft (decisão do backend de storage pendente)
 | **C. Disco persistente do Render** | Mudança mínima no código | **Inválido no free tier** — decisão do dono de manter free tier; plano pago aumentaria custo fixo |
 | **D. S3/R2 externo** | Escala bem | Exige conta, credenciais e custo |
 
-**Recomendação: A (Postgres `bytea`)** para o primeiro cliente. O volume é pequeno, o limite é
-10 MB por arquivo e evita novo vendor/credencial antes do piloto. Se o volume crescer, migramos
-para B com a mesma abstração `IAttachmentStore`.
+**Decisão do dono (05/12/2026): Opção B — Supabase Storage.** Motivo: o Supabase Free dá
+**1 GB de storage separado** (o banco tem apenas 500 MB); guardar `bytea` no banco comería o
+orçamento dos dados acadêmicos. Ambos os projetos Supabase estão ativos, sem custo adicional.
 
 ## 3. Desenho proposto
 
@@ -39,18 +39,18 @@ public interface IAttachmentStore
 }
 ```
 
-Implementação `DatabaseAttachmentStore` usa uma tabela `AssetAttachmentContents`
-(`AttachmentId` PK/FK, `TenantId`, `Content bytea`) no `SchoolContext`. O `tenantId` participa
-de todas as queries — isolamento por construção.
+Implementação `SupabaseAttachmentStore`: usa o Storage REST do Supabase comHttpClient
+(`Authorization: Bearer <service_role_key>` + `apikey`), bucket privado e chave de objeto
+`tenants/<tenantId>/<attachmentId><ext>`. O `TenantId` faz parte da chave — isolamento por construção.
+Configuração em `Supabase:Url`, `Supabase:ServiceRoleKey` e `Supabase:Bucket` (Render env vars).
 
 ### 3.2 Fluxos
 
-- **Upload**: validações atuais → `StoreAsync` → inscription do `AssetAttachment` com
-  `Path = "db://<id>"` (marcador, não caminho de disco) → `SaveChangesAsync`.
+- **Upload**: validações atuais → `StoreAsync` → gravação do `AssetAttachment` com
+  `Path = "tenants/<tenantId>/<id><ext>"` (chave do objeto, não caminho de disco).
 - **Download**: `OpenReadAsync(id, tenantId)` → `File(stream, contentType, sanitizedName)`.
-  Se não houver conteúdo, `404` (não mais `File.Exists`).
-- **Delete**: `DeleteAsync` + remoção dos metadados, ambos no mesmo fluxo.
-- **List**: continua projetando só metadados — `bytea` nunca entra na query de listagem.
+- **Delete**: `DeleteAsync` + remoção dos metadados.
+- **List**: continua projetando só metadados — nenhum conteúdo é baixado do Storage.
 
 ### 3.3 Compatibilidade
 
@@ -58,14 +58,15 @@ de todas as queries — isolamento por construção.
   arquivo não existir, responde `410 Gone` com mensagem clara (não `500`).
 - Nenhuma mudança no contrato HTTP (`/api/v1/assets/{assetId}/attachments`).
 
-## 4. Decisões abertas
+## 4. Decisões
 
-1. Aprovar **Opção A (bytea)** ou escolher **B (Supabase Storage)**.
-2. registro de `Storage:AttachmentsPath` antigo: manter como fallback legado ou remover de vez?
-3. Política de retenção: os anexos seguem o ciclo de vida do `Asset` ou do tenant?
+1. ~~Backend de storage~~ → **Supabase Storage (Opção B)**, decidido em 05/12.
+2. Bucket privado `asset-attachments` em produção e dev/staging; service role key por ambiente.
+3. Registros legados em disco: download retorna `410 Gone` quando o arquivo não existe mais.
+4. Política de retenção: os anexos seguem o ciclo de vida do `Asset` (exclusão do asset remove anexos).
 
 ## 5. Sequência resumida
 
-1. Decisão do storage → 2. entidade + migration → 3. `IAttachmentStore` + implementação →
-4. refactor do controller (upload/download/delete) → 5. fallback legado → 6. testes →
-7. deployment em staging com verificação **antes/depois de um deploy**.
+1. Criar buckets + service role key → 2. `IAttachmentStore` + `SupabaseAttachmentStore` →
+3. refactor do controller → 4. fallback legado → 5. testes → 6. deploy em staging com verificação
+**antes/depois de um deploy**.

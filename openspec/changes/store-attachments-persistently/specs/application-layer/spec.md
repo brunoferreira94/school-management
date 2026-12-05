@@ -4,9 +4,9 @@
 
 ### Requirement: Attachment content is stored durably
 
-O conteúdo dos anexos SHALL ser persistido em armazenamento durável fora do filesystem da
-instância, de modo que um upload **sobreviva a deploy e restart** do serviço. Os metadados
-permanecem no banco, e a listagem de anexos SHALL NOT carregar o conteúdo dos arquivos.
+O conteúdo dos anexos SHALL ser persistido em object storage durável fora do filesystem da
+instância (Supabase Storage), de modo que um upload **sobreviva a deploy e restart** do serviço.
+Os metadados permanecem no banco, e a listagem de anexos SHALL NOT baixar o conteúdo dos arquivos.
 
 #### Scenario: Upload sobrevive a um deploy
 
@@ -15,12 +15,12 @@ permanecem no banco, e a listagem de anexos SHALL NOT carregar o conteúdo dos a
 - **THEN** o conteúdo original é devolvido com status 200
 - **E** o nome sanitizado e o `Content-Disposition: attachment` são preservados
 
-#### Scenario: Listagem não carrega blobs
+#### Scenario: Listagem não baixa arquivos
 
 - **GIVEN** um asset com vários anexos de até 10 MB
 - **WHEN** `GET /api/v1/assets/{assetId}/attachments` é chamado
 - **THEN** a resposta contém apenas metadados (id, nome, tipo, tamanho, data)
-- **E** nenhuma consulta carrega a coluna de conteúdo
+- **E** nenhum conteúdo é baixado do bucket
 
 ### Requirement: Anexos legados em disco falham de forma explícita
 
