@@ -3,12 +3,12 @@
   "mcp": {
     "chrome-devtools": {
       "type": "local",
-      "command": ["npx", "-y", "chrome-devtools-mcp@latest", "--headless"],
-      "enabled": true
-    },
-    "vercel": {
-      "type": "remote",
-      "url": "https://mcp.vercel.com",
+      "command": [
+        "npx",
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--headless"
+      ],
       "enabled": true
     },
     "supabase": {
