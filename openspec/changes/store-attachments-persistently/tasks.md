@@ -4,7 +4,8 @@
 
 ## Fase 0 — Infra
 
-- [ ] 0.1 Criar bucket privado `asset-attachments` nos projetos Supabase de produção e dev/staging
+- [x] 0.1 Buckets privados `asset-attachments` criados em produção (`cuiurrqwdugajuyaaaef`) e
+      dev/staging (`ycfjnfegqfcefufrtqxt`) via Supabase Management API; verificados
 - [ ] 0.2 Gerar service role key por projeto e adicionar `Supabase__Url`, `Supabase__ServiceRoleKey`
       e `Supabase__Bucket` nas env vars do Render (produção + staging), via helper sem imprimir valores
 - [ ] 0.3 Decisão registrada: retenção segue o ciclo do `Asset`; legado em disco → `410 Gone`
