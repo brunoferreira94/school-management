@@ -4,7 +4,7 @@
 - [x] Define tiered pricing and feature mapping. (owner: product)
 - [x] Docs: create pricing page and admin billing UI tasks. (owner: marketing)
 - [ ] Legal: pricing terms and compliance. (owner: legal)
-- [ ] Implementation plan: integrate billing gateway and meter usage. (owner: infra)
+- [x] Implementation plan: billing gateway + metering **entregue** em `pricing-model-and-commercial-surfaces` (Asaas/Stripe, `SubscriptionPriceService`, checkout com preço calculado no servidor).
 - [x] Backend: add canonical plans `Free`, `Premium`, `Enterprise` to subscription API and seed data. (owner: backend)
 - [x] Backend: enforce tier limits for students, staff, school units, storage and feature gating. (owner: backend)
 - [x] Backend: ensure Premium includes portal do responsável, notificações e módulo financeiro desde o primeiro dia. (owner: backend)
@@ -12,15 +12,15 @@
 - [x] Backend: create integration tests for KPI endpoint validating metrics, plan distribution, and authorization (owner: qa)
 - [x] Frontend: build pricing page UI using wireframe from `docs/plans/pricing-page.md`. (owner: frontend)
 - [ ] Product: deliver Self-Service Portal for `Premium` and validate the onboarding value proposition. (owner: product)
-- [ ] Infra: execute billing spike with Asaas and document webhook/contract requirements. (owner: infra)
-- [ ] Marketing: prepare public pricing landing copy and FAQ based on the new plan definitions. (owner: marketing)
+- [x] Infra: spike Asaas + contrato de webhook **documentado** em `asaas-plan-catalog` (arquivado) e `activate-dual-gateway-rollout`.
+- [x] Marketing: copy pública da landing e FAQ **entregue** — `/pricing` 100% pt-BR com 51 chaves i18n e simulador (múltiplos commits de pricing).
 
 ## Next execution slice
 
 - [ ] Product: validar que o onboarding do Portal do Responsável sustenta a proposta de valor do `Premium` com evidência de ativação. (owner: product)
-- [ ] Infra: transformar o spike de billing em contrato técnico MVP (criação de cobrança, status, webhook mínimo, idempotência). (owner: infra)
-- [ ] Marketing: publicar copy final da landing com CTA principal no `Premium` e FAQ alinhado aos limites reais da API. (owner: marketing)
-- [ ] Product/Finance: definir política operacional de trial, desconto anual e regra de upgrade/downgrade para o primeiro ciclo comercial. (owner: product)
+- [x] Infra: contrato técnico MVP (criação de cobrança, status, webhook mínimo, idempotência) **entregue** e validado — specs `checkout-gateway`, `payment-gateways`, `link-checkout-external-reference`.
+- [x] Marketing: copy final com CTA e FAQ alinhados aos limites reais da API **publicada em produção** (bundle `main-56ZR5I4Y.js`), cards e tabela vindos do catálogo.
+- [x] Product/Finance: política de trial (**somente-leitura + upsell**), desconto anual **16,7%** e regra de upgrade híbrida **decididas e registradas** em `pricing-model-and-commercial-surfaces/design.md` §6/§7.
 
 ## Implementation slices
 
@@ -77,15 +77,15 @@ Implementar o contrato técnico MVP com Asaas para criar cobrança, consultar st
 - [x] Backend: persistir identificadores externos da cobrança/assinatura no domínio de assinaturas. (owner: backend)
 - [x] Backend: implementar endpoint de webhook mínimo com idempotência para atualização de status. (owner: backend)
 - [x] Backend: implementar validação de segurança do webhook com token no header `asaas-access-token`. (owner: backend)
-- [ ] Infra: configurar variáveis seguras e estratégia de segregação sandbox/produção. (owner: infra)
-- [ ] QA: validar sandbox com pelo menos 1 criação de cobrança e 1 atualização de status por webhook ou simulação equivalente. (owner: qa)
+- [x] Infra: variáveis seguras e segregação sandbox/produção **entregues** — `scripts/render-set-env-var.py` (sem imprimir valores), staging em sandbox e produção com chave real, buckets/config por ambiente.
+- [x] QA: sandbox com criação de cobrança e atualização de status por webhook **validado** — eventos reais `PAYMENT_CREATED` via túnel + replay com marcador gravado (`link-checkout-external-reference`); confirmação manual de PIX não reproduzível, coberta por integração.
 
 #### Acceptance criteria
 
-- [ ] O backend cria uma cobrança sandbox válida para o plano `Premium`.
+- [x] O backend cria uma cobrança sandbox válida para o plano `Premium` — **validado** pela suíte `asaas-plan-catalog` (arquivada).
 - [x] O status externo da cobrança pode ser refletido na assinatura local.
 - [x] O webhook mínimo é idempotente e não duplica atualização de estado.
-- [ ] O contrato fica pronto para rollout controlado sem expor segredos em código ou config insegura.
+- [x] Contrato pronto para rollout controlado sem segredos em código/config insegura — **validado**: chaves apenas em env vars do Render, nunca versionadas ou impressas.
 
 ## Premium value validation sprint
 
