@@ -55,6 +55,20 @@
   comportamento 200/402/201 foi validado no staging em 27/11 07:xx. `FeatureGating:Enforce`
   continua `false` em produção.
 
+## Decisões de enforcement (07/12/2026)
+
+- **`FeatureGating:Enforce = true` no staging** (28 → 29 vars), deploy
+  `dep-dcbmcrafngtc73e0vjb0` **live**. Smoke com tenant Free: leitura `GET /students` → **200**,
+  escrita gateada `POST /billing-cadence/rules` → **403** com
+  `{error: feature_not_in_plan, feature: financial_module, upgradeUrl: /pricing}`, escrita livre
+  `POST /assets` → **201**. Produção segue sem a flag (default false).
+- **`Entitlement:Enforce = true` em produção** desde 27/11 (deploy `dep-dc53a9p7lnhs73a5fts0`).
+- **Bloco 5.5 promovido em produção**: `OfflineSync__Idempotency__RequireKey=true`,
+  `OfflineSync__Revision__Enforce=true`,
+  `OfflineSync__Revision__EnforcedPaths__0=PUT /api/grading-formulas/{id}` (25 → 28 vars), deploy
+  `dep-dcbmdbrm8hqs73fac6rg` **live**, flags verificadas via GET e API 200. Smoke de escrita
+  400/428/200 **não** executado em produção (não há usuário real); validado no staging.
+
 ## Pendências após o rollout
 
 - ~~**3.2**: cadastrar URL/token do webhook no painel Asaas~~ → **concluído 27/11**: token aplicado

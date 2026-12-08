@@ -60,7 +60,9 @@
       (`financial_module`, `guardian_portal`, `advanced_analytics`, `api_access`), flag
       `FeatureGating:Enforce` default **false** (config explícita), `403 feature_not_in_plan`
       interceptado pelo modal de upgrade. Migration de dados já aplicou o catálogo. Enforcement
-      **não ativado** em staging/produção — deploy fica para momento combinado com o dono
+      **ativado no staging em 07/12** (deploy `dep-dcbmcrafngtc73e0vjb0`; smoke leitura 200,
+      gravação gateada 403 `feature_not_in_plan`, gravação livre 201), produção segue com a flag
+      ausente (default false) — deploy para produção fica para decisão explícita do dono
 - [x] 2.8 Testes: `FeatureGatingMiddlewareTests` 9/9 (mapa, enforce off, 403, passagem),
       `error-toast.interceptor.spec.ts` 5/5, Cypress modal 2/2; suíte API 1244/0 (5 skips),
       Karma 825/825
