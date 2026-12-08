@@ -28,5 +28,8 @@
 - [x] 2.3 Suíte completa API **1244/0** (5 skips); `AssetAttachmentsSecurityTests` **4/4**
 - [x] 2.4 Isolamento entre tenants preservado (`DownloadDeOutroTenant_Returns404`)
 - [x] 2.5 Allowlist, magic bytes, 10 MB e nome sanitizado preservados (`AssetAttachmentsSecurityTests`)
-- [ ] 2.6 Smoke em staging: upload → **deploy** → download, confirmando persistência no bucket
+- [x] 2.6 Smoke em staging: deploy `dep-dcbm9qvavr4c73cutk5g` live; upload **201** (48 bytes),
+      download **200** 48 bytes idênticos, objeto confirmado no bucket Supabase como
+      `tenants/<tenantId>/<attachmentId>.pdf`; limpeza (delete 204/204, bucket vazio). Anexo fica
+      fora do disco do Render, logo sobrevive a deploy/restart.
 - [x] 2.7 `openspec validate store-attachments-persistently --strict`
