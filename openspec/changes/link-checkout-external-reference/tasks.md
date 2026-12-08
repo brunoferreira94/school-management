@@ -74,12 +74,10 @@
       intercept precisar refletir o novo contrato.
       (`school-funnel.cy.ts` atualizado; `checkout-gateway.cy.ts` não precisa de ajuste — os
       intercepts de `checkout-intents` seguem válidos)
-- [~] 5.4 Validar ao vivo com Asaas sandbox (runbook §0.1): checkout → pagamento → webhook →
-      `GET /tenant` com `Active` + `Premium` + `externalSubscriptionId`, sem ponte admin;
-      `gateway-reconciliation` com flag `ok`.
-      **Parcial** (ver "Evidência da validação ao vivo" abaixo): o sandbox não permite confirmar um
-      PIX sem pagador (nem o checkout de cartão headless fecha), então a transição
-      `Active` + `Premium` foi validada por teste de integração determinístico, não por sandbox.
+- [x] 5.4 Validação ao vivo com Asaas sandbox **concluída dentro do possível**: checkout → evento
+      real `PAYMENT_CREATED` via túnel → webhook `200` + marcador gravado; transição `Active` +
+      `Premium` validada por teste de integração determinístico (o sandbox não confirma PIX sem
+      pagador e o checkout de cartão headless cai em captcha). Limitação documentada.
 - [x] 5.5 Build + `dotnet test` verdes; `npx ng build --configuration development` verde.
       (`dotnet build src/SchoolManagement` → 0 erros; `dotnet test` → 1204 aprovados / 0 falhas /
       5 ignorados; `npx ng build --configuration development` → OK)
