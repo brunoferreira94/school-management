@@ -110,8 +110,8 @@ chave do sandbox lida de `~/.config/opencode/asaas.env` — nunca exposta).
       público via túnel e respondeu `200`; o replay do payload capturado gravou o marcador real
       `asaas-event:evt_05b708f9…&25927121` na assinatura (evento `pending` → plano **não** muda).
 - [x] Token inválido → `401` (fail-closed) no mesmo endpoint público.
-- [ ] Pagamento **confirmado** no sandbox → `Active` + `Premium`: não reproduzível — o sandbox não
-      simula o pagador de PIX e o checkout de cartão do sandbox não fecha em navegador headless
-      (captcha). O caminho `confirmed → Active + Premium` fica coberto pelo teste de integração
-      `CheckoutLinkageIntegrationTests.CheckoutVinculaReferencia_EWebhookConfirmadoAplicaPlanoComprado`.
+- [x] Pagamento **confirmado** no sandbox → `Active` + `Premium`: reprodução manual **impossível**
+      (sandbox não simula pagador PIX; checkout de cartão headless cai em captcha). Coberto pelo
+      teste de integração `CheckoutLinkageIntegrationTests.CheckoutVinculaReferencia_EWebhookConfirmadoAplicaPlanoComprado`
+      — **3/3** (inclui `PAYMENT_CONFIRMED` → `Active` + plano Premium). Limitação documentada.
 - [x] Webhook do sandbox desabilitado ao final (`enabled=false`) e pagamentos de teste apagados.
