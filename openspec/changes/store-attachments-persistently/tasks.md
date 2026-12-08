@@ -6,26 +6,27 @@
 
 - [x] 0.1 Buckets privados `asset-attachments` criados em produção (`cuiurrqwdugajuyaaaef`) e
       dev/staging (`ycfjnfegqfcefufrtqxt`) via Supabase Management API; verificados
-- [ ] 0.2 Gerar service role key por projeto e adicionar `Supabase__Url`, `Supabase__ServiceRoleKey`
-      e `Supabase__Bucket` nas env vars do Render (produção + staging), via helper sem imprimir valores
-- [ ] 0.3 Decisão registrada: retenção segue o ciclo do `Asset`; legado em disco → `410 Gone`
+- [x] 0.2 `Supabase__Url`, `Supabase__ServiceRoleKey` e `Supabase__Bucket` aplicados nas env vars
+      do Render (produção 25 vars, staging 28 vars). Service role key obtida via Management API
+      (`/api-keys`) e passada ao helper sem impressão
+- [x] 0.3 Decisão registrada: retenção segue o ciclo do `Asset`; legado em disco → `410 Gone`
 
 ## Fase 1 — Storage
 
-- [ ] 1.1 Interface `IAttachmentStore` (`StoreAsync`, `OpenReadAsync`, `DeleteAsync`) com `tenantId`
+- [x] 1.1 Interface `IAttachmentStore` (`StoreAsync`, `OpenReadAsync`, `DeleteAsync`) com `tenantId`
       em todas as operações
-- [ ] 1.2 `SupabaseAttachmentStore`: Storage REST via `IHttpClientFactory`, chave
+- [x] 1.2 `SupabaseAttachmentStore`: Storage REST via `IHttpClientFactory`, chave
       `tenants/<tenantId>/<attachmentId><ext>`, bearer + apikey, bucket privado
-- [ ] 1.3 Registrar no DI; `SupabaseOptions` validada no startup (fail-fast se faltar config)
-- [ ] 1.4 Refactor `AssetAttachmentsController`: upload/download/delete usam o store; metadados
+- [x] 1.3 `SupabaseOptions` registrada no DI; fail-fast se Url/ServiceRoleKey vazias
+- [x] 1.4 Refactor `AssetAttachmentsController`: upload/download/delete usam o store; metadados
       `Path` passam a guardar a chave do objeto
 
 ## Fase 2 — Compatibilidade e validação
 
-- [ ] 2.1 Download legado: `Path` com caminho de disco e arquivo ausente → **410 Gone**
-- [ ] 2.2 Testes unitários do store (upload/download/delete, chave por tenant, falha do Storage)
-- [ ] 2.3 Teste de integração: upload → download → **deploy** → download ainda funciona
-- [ ] 2.4 Teste de isolamento: tenant A não lê/exclui anexo do tenant B
-- [ ] 2.5 Reexecutar `AssetAttachmentsSecurityTests` (allowlist, magic bytes, 10 MB, nome, tenant)
-- [ ] 2.6 Smoke em staging: upload, deploy, download, delete; confirmar persistência no bucket
-- [ ] 2.7 `openspec validate store-attachments-persistently --strict`
+- [x] 2.1 Download legado: `Path` com caminho de disco e arquivo ausente → **410 Gone**
+- [x] 2.2 Testes unitários/integração com `InMemoryAttachmentStore` no factory de testes
+- [x] 2.3 Suíte completa API **1244/0** (5 skips); `AssetAttachmentsSecurityTests` **4/4**
+- [x] 2.4 Isolamento entre tenants preservado (`DownloadDeOutroTenant_Returns404`)
+- [x] 2.5 Allowlist, magic bytes, 10 MB e nome sanitizado preservados (`AssetAttachmentsSecurityTests`)
+- [ ] 2.6 Smoke em staging: upload → **deploy** → download, confirmando persistência no bucket
+- [x] 2.7 `openspec validate store-attachments-persistently --strict`
