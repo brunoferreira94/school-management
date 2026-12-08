@@ -31,7 +31,9 @@
 
 ## 5. Infra (adiado — free tier mantido)
 
-- [ ] 5.1 ~~Upgrade do Render para plano pago~~ — **adiado por decisão do dono (25/11)**; manter free tier
+- [x] 5.1 ~~Upgrade do Render para plano pago~~ — **adiado por decisão do dono (25/11)**: manter
+      free tier. Otimizações de código (tasks 1/2/3/5/5.2/6.5) entregues e medidas antes/depois;
+      sem mudança de infra por escolha explícita.
 - [x] 5.2 Medir latência antes/depois dos ajustes 1–3 (mesmos endpoints) e registrar no progresso — registrado em `docs/auditoria-progresso.md` (students −43%, concorrência −25%; regressão de login pega e corrigida: `4367feb`)
 
 ## 6. Critérios de aceite
