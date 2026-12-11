@@ -22,10 +22,11 @@
 
 ## Fase 2 — Prospecção
 
-- [ ] 2.1 Planilha versionada de ICP com colunas: escola, cidade, alunos, sistema atual,
-      contato, fonte, status no funil (sem dados pessoais sensíveis)
-- [ ] 2.2 Roteiro de abordagem (2 perguntas de diagnóstico) para Maps/LinkedIn
-- [ ] 2.3 Material de apresentação: 1 página com migração gratuita, offline e preço híbrido
+- [x] 2.1 Planilha de ICP com colunas, critérios de score, fontes e regra dos 3 primeiros pilotos
+      (`docs/gtm/icp-prospeccao.md`)
+- [x] 2.2 Roteiro de abordagem: 4 etapas consultivas, 3 perguntas de diagnóstico, demo offline,
+      cadência de follow-up e objeções (`docs/runbooks/roteiro-abordagem.md`)
+- [x] 2.3 One-pager com migração sem custo, offline e tabela híbrida real (`docs/gtm/material-apresentacao.md`)
 
 ## Fase 3 — Indicação
 
