@@ -34,16 +34,13 @@ dezembro (finais). Oferta-piloto fora de época quebra sazonalidade.
 
 ## 3. Copy da landing (posicionamento)
 
-- **Headline**: "Troque de sistema escolar sem dor — e sem pagar pela migração."
-- **Subhead**: "Notas, financeiro e portal do responsável em até 10 minutos. Funciona mesmo quando a internet falha."
-- **Diferenciais (3 cards)**:
-  1. *Migração gratuita* — levamos alunos, turmas e notas; você valida antes de usar.
-  2. *Funciona offline* — a secretaria continua cadastrando sem internet; sincroniza depois.
-  3. *Portal do responsável* — boletos, notas e avisos no celular dos pais.
+- **Headline (duas linhas)**: "Troque de sistema escolar sem dor." / "Sem pagar pela migração."
+- **Subhead (linhas curtas)**: "Notas, financeiro e portal do responsável." · "Pronto em até 10 minutos." · "Funciona mesmo sem internet."
+- **Diferenciais (3 cards)**: *Migração sem custo* (levamos alunos, turmas e notas / você confere antes de usar), *Funciona offline* (cadastro sem internet / sincroniza depois), *Portal do responsável* (boletos, notas e avisos no celular / menos fila na secretaria).
 - **CTA primário**: "Agendar diagnóstico de 15 min" → formulário.
 - **CTA secundário**: "Ver planos e preços" → `/pricing`.
-- **Prova**: somente quando houver cliente real. Até lá, usar "Sem cartão · Sem taxa de setup · Migração inclusa" (afirmações verdadeiras).
-
+- **Prova**: somente quando houver cliente real. Até lá, "Sem cartão. Sem taxa de setup. Migração inclusa" (afirmações verdadeiras).
+- **Direção visual (refinada em 11/12)**: sem travessões, frases curtas uma por linha, fundo claro, azul `#007aff` como cor de ação com acentos verde/laranja nos cards, fonte do sistema e cantos arredondados. Tom amigável, com hierarquia e contraste que passem credibilidade.
 ## 4. Formulário de diagnóstico
 
 Campos: nome, escola, e-mail, WhatsApp, número de alunos (select: 50–100 / 100–300 / 300–500 / 500+).
