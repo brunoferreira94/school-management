@@ -2,18 +2,19 @@
 
 ## Fase 0 — Decisões
 
-- [ ] 0.1 Dono aprova ICP (80–500 alunos, 1–3 unidades) e exclusões (< 80 e > 1.000)
-- [ ] 0.2 Dono aprova copy da landing e campos do formulário (`design.md` §3/§4)
+- [x] 0.1 Dono aprovou ICP (80–500 alunos, 1–3 unidades) e exclusões (< 80 e > 1.000)
+- [x] 0.2 Dono aprovou copy da landing e campos do formulário (`design.md` §3/§4) — "Sim" em 11/12
 - [ ] 0.3 Dono aprova comissões do programa de indicação e região inicial de prospecção
 
 ## Fase 1 — Landing e captura
 
-- [ ] 1.1 Reescrever `landing-page.component.html`: headline de migração, subhead com offline e
+- [x] 1.1 `landing-page.component.html` reescrito: headline de migração, subhead com offline e
       10 min, 3 cards de diferenciais concretos, CTA "Agendar diagnóstico" e "Ver planos"
-- [ ] 1.2 Seção de formulário de diagnóstico (nome, escola, e-mail, WhatsApp, faixa de alunos)
-      com validação e envio via `mailto:` pré-preenchido (sem backend neste change)
-- [ ] 1.3 Remover promessas não verificáveis da landing (contagem de clientes/depoimentos)
-- [ ] 1.4 Testes: Cypress da landing (copy, CTA, formulário) + `ng build` dev/prod
+- [x] 1.2 Formulário de diagnóstico (nome, escola, e-mail, WhatsApp, faixa de alunos) com
+      validação e envio via `mailto:` pré-preenchido (sem backend neste change)
+- [x] 1.3 Promessas não verificáveis removidas (sem contagem de clientes/depoimentos)
+- [x] 1.4 Testes: Cypress `public-landing.cy.ts` **3/3** (copy,CTA,formulário) + `ng build` dev/prod
+      + Karma **832/832**
 - [ ] 1.5 Publicar em produção e verificar bundle/alias
 
 ## Fase 2 — Prospecção
