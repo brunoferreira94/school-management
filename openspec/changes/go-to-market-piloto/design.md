@@ -22,8 +22,10 @@ primeiros pilotos devem ser o mais parecidos possível.
 2. **Comunidades e associações** — grupos de gestão escolar, sindicatos de escolas particulares,
    consultores de gestão. Objetivo: reunião de diagnóstico, não demo imediata.
 3. **Parcerias de indicação** — contadores/consultorias/fornecedores que já atendem escolas.
-   Modelo sugerido: **8% do primeiro ano** para indicação simples, **15% recorrente** para
-   revendedor, **20% recorrente** para representante (benchmark de mercado: programa da Toth).
+   ~~8% / 15% / 20%~~ → **revisado após análise de unit economics**:
+   indicador 8% do 1º ano (teto R$ 800), revendedor 10% líquido por 12 meses (teto R$ 100/mês),
+   representante 15% no 1º ano + 5% depois, somente para Enterprise/redes. **Zero comissão
+   durante o piloto.** Detalhes e cálculos em `docs/gtm/analise-comissoes.md`.
 4. **Conteúdo/SEO** — páginas para intenção de compra: "quanto custa sistema escolar", "como
    reduzir inadimplência escolar", "tabela de preços". A `/pricing` já é a página de conversão.
 5. **Pago controlado** — Google Search com palavras de intenção; otimizar por **reunião agendada**,

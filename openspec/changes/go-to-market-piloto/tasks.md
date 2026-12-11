@@ -4,7 +4,10 @@
 
 - [x] 0.1 Dono aprovou ICP (80–500 alunos, 1–3 unidades) e exclusões (< 80 e > 1.000)
 - [x] 0.2 Dono aprovou copy da landing e campos do formulário (`design.md` §3/§4) — "Sim" em 11/12
-- [ ] 0.3 Dono aprova comissões do programa de indicação e região inicial de prospecção
+- [ ] 0.3 ~~Aprovar comissões 8/15/20%~~ → **análise entregue** em `docs/gtm/analise-comissoes.md`:
+      veredito = 8% praticável; 15%/20% recorrentes insustentáveis no SMB sem contrapartida.
+      Dono precisa aprovar a revisão (8% teto R$800 / 10% líquido 12 meses teto R$100 / 15%+5%
+      Enterprise) e a região inicial de prospecção.
 
 ## Fase 1 — Landing e captura
 
