@@ -15,7 +15,10 @@
 - [x] 1.3 Promessas não verificáveis removidas (sem contagem de clientes/depoimentos)
 - [x] 1.4 Testes: Cypress `public-landing.cy.ts` **3/3** (copy,CTA,formulário) + `ng build` dev/prod
       + Karma **832/832**
-- [ ] 1.5 Publicar em produção e verificar bundle/alias
+- [x] 1.5 Publicado em produção: Vercel `main` sha `59c189c7` READY, alias
+      `school-management-ui-three.vercel.app` com chunk `chunk-BFOIlALO.js` contendo a nova copy.
+      **Bug crítico corrigido no caminho**: `AppComponent` redirecionava visitante anônimo de `/`
+      para `/login` (contrariando `public-presence`); removido — a landing agora é realmente pública.
 
 ## Fase 2 — Prospecção
 
