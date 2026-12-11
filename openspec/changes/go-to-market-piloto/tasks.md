@@ -4,10 +4,10 @@
 
 - [x] 0.1 Dono aprovou ICP (80–500 alunos, 1–3 unidades) e exclusões (< 80 e > 1.000)
 - [x] 0.2 Dono aprovou copy da landing e campos do formulário (`design.md` §3/§4) — "Sim" em 11/12
-- [ ] 0.3 ~~Aprovar comissões 8/15/20%~~ → **análise entregue** em `docs/gtm/analise-comissoes.md`:
-      veredito = 8% praticável; 15%/20% recorrentes insustentáveis no SMB sem contrapartida.
-      Dono precisa aprovar a revisão (8% teto R$800 / 10% líquido 12 meses teto R$100 / 15%+5%
-      Enterprise) e a região inicial de prospecção.
+- [x] 0.3 Dono aprovou a revisão em 11/12: indicador 8% do 1º ano (teto R$ 800), revendedor 10%
+      líquido por 12 meses (teto R$ 100/mês), representante 15% + 5% só Enterprise, zero comissão
+      no piloto. Região inicial: cidade do fundador (visitas presenciais), registrada na planilha.
+      Cálculos em `docs/gtm/analise-comissoes.md`.
 
 ## Fase 1 — Landing e captura
 
@@ -33,9 +33,11 @@
 
 ## Fase 3 — Indicação
 
-- [ ] 3.1 Documento do programa: 8% indicação / 15% revendedor / 20% representante recorrente
-- [ ] 3.2 Termos mínimos (quando a comissão é devida, vigência, sem promise de exclusividade)
-- [ ] 3.3 Página/CTA "Seja parceiro" na landing (link para e-mail, sem backend)
+- [x] 3.1 Programa de indicação com percentuais revisados e aprovados (`docs/gtm/programa-indicacao.md`)
+- [x] 3.2 Termos mínimos: pagamento após recebimento, zero comissão no piloto, clawback 90 dias,
+      tetos e limites de 25%/10% da margem, sem exclusividade
+- [x] 3.3 CTA "Seja parceiro. Indique uma escola." na landing, com mailto para
+      `parceiros@schoolmanagement.com.br`; Cypress 3/3
 
 ## Fase 4 — Encantamento e operação
 
