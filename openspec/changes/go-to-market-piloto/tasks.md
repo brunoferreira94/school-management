@@ -41,7 +41,9 @@
 
 ## Fase 4 — Encantamento e operação
 
-- [ ] 4.1 Playbook de objeções (`design.md` §5) em `docs/runbooks/playbook-vendas.md`
-- [ ] 4.2 Checklist de onboarding do piloto com TTV, Aha #1/#2/#3 e check-ins dia 7/30
-- [ ] 4.3 Scorecard semanal do funil (leads → reuniões → demos → pilotos → contratos)
-- [ ] 4.4 Validar `openspec validate go-to-market-piloto --strict`
+- [x] 4.1 Playbook completo (`docs/runbooks/playbook-vendas.md`) com método das 6 etapas e portas
+- [x] 4.2 Checklist de onboarding (`docs/gtm/checklist-onboarding-piloto.md`): dia 0, Aha #1/#2/#3,
+      TTV ≤ 10 min, check-ins dia 7/30
+- [x] 4.3 Scorecard semanal (`docs/gtm/scorecard-funil.md`): leads → reuniões → demos → pilotos →
+      contratos, rituais e guardrails
+- [x] 4.4 `openspec validate go-to-market-piloto --strict` OK
