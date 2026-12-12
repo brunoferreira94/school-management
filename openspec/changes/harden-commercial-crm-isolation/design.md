@@ -68,3 +68,12 @@ Data: 2026-12-12
 
 1. Decisões → 2. migration de schema + entidade `CommercialAudit` → 3. serviço de auditoria →
 4. permissões `crm.*` → 5. apagamento LGPD + aviso na landing → 6. testes → 7. deploy.
+
+## 8. Evidência de deploy (12/12/2026)
+
+- API produção `dep-dcek840n74is738mp9v0` e staging `dep-dcek872vcj2c73chfa40` **live**.
+- `GET /api/v1/subscriptions/plans` em produção → **200**.
+- Tabelas `crm.CommercialAudit`, `crm.Leads`, `crm.PilotHealth` presentes nos projetos Supabase de
+  produção e staging; **nenhuma** permanece no schema `public` (dados preservados via SET SCHEMA).
+- Política das rotas CRM aceita `crm.read` **ou** `owner.read` (Owner não perdeu acesso).
+
